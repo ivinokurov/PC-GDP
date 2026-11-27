@@ -1,14 +1,39 @@
-"""PC-GDT: physics-conditioned generative digital twin (runnable reference pipeline)."""
-__version__ = "1.0.0"
-from .geometry import (Scene, RoofFace, Canopy, sun_direction, sun_embedding,
-                       antisolar_azimuth, angular_difference_deg,
-                       illuminated_faces, random_scenes, make_gabled_house,
-                       make_flat_house, project_point_on_face,
-                       shadow_points_on_face, shadow_of_canopy_on_face,
-                       ridge_break_of_shadow)
-from .conditions import ConditionMaps, rasterise_scene, CLASS_NAMES, N_CLASSES
-from .model import PCControlNet, FiLMSunModulator, pc_gdt_loss, sample, cosine_lr_with_warmup
-from .violations import ViolationMeasures, compute_violations
-from .pgpf import (PGPFThresholds, SampleMeasurements, run_pgpf,
-                   posterior_defect_rate, expected_acceptance,
-                   solve_total_false_rejection, total_variation_bound)
+"""PC-GDT: physics-conditioned generative digital twin.
+
+Reproducible Python reference implementation of the experiments described in
+the paper on synthesising photorealistic aerial images of cottage settlements
+with physically correct shadows (PC-GDT pipeline) and using them to train a
+shadow detector (DE-ViT) on pitched roofs.
+
+Modules
+-------
+geometry      : scene space, sun direction vector, shadow projection onto
+                roof planes, ridge break points, sun embedding.
+conditions    : the six UE5 condition maps, 8-class semantics, FiLM sun
+                embedding, concatenation tensor (9 channels normalised /
+                16 channels one-hot).
+model         : PC-ControlNet generator (SD 2.1 backbone + ControlNet branch
+                + FiLM sun modulation), diffusion loss with penalty form.
+pgpf          : post-generative physical filtering (three sequential checks)
+                and Bayesian reliability analysis.
+independent_measurer : IM control — U-Net(ResNet-34) shadow segmenter trained
+                only on UE5 synthetics; attestation vs DE-ViT on expert data,
+                PGPF pass-share comparison with paired scene bootstrap.
+detector      : DE-ViT target detector (dynamic deformation fields, crown /
+                shadow branches, cross-attention, Pairwise Link MLP).
+statistics    : paired bootstrap CIs, non-inferiority test, Cohen's kappa.
+experiments   : reproduction of every quantitative claim of the paper.
+synth         : synthetic stand-in data so the whole suite runs without the
+                real UE5 / aerial datasets.
+"""
+
+__all__ = [
+    "geometry",
+    "conditions",
+    "model",
+    "pgpf",
+    "independent_measurer",
+    "detector",
+    "statistics",
+    "experiments",
+]
