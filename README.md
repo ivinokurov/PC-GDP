@@ -26,41 +26,42 @@
  
  ```text
  pc_gdp/
- ├── __init__.py         # Public API re-exports
- ├── geometry.py         # Roof faces, canopies, sun vector, ray-plane shadow projection
- ├── conditions.py       # Six maps C1..C6, 9/16-channel encodings, pseudo-condition noise
- ├── violations.py       # Differentiable piecewise-linear (hinge) penalties: R_az + R_iou + R_ridge
- ├── model.py            # PC-ControlNet: latent diffusion + ControlNet + FiLM, CFG sampling
- ├── pgpf.py             # Three-stage physical filter + Bayesian reliability estimation
- ├── im.py               # Independent Measurer (U-Net/ResNet-34 trained on UE5 only)
- ├── render.py           # Procedural target render (UE5/photo stand-in) + labels A
- ├── dataset.py          # Scene-disjoint datasets and splits
- ├── train.py            # VAE pretraining, AdamW + cosine warmup, checkpoints
- ├── generate.py         # Sampling, ×2 upscaling, label transfer, shared write_sample()
- ├── filtering.py        # Measurements from images, PGPF run, reliability report
- ├── metrics.py          # IoU / azimuth, FID / KID, bootstrap CIs
- ├── export.py           # COCO export for DE-ViT
- ├── config.py           # demo / paper presets, DE-ViT hyperparameters
- ├── pipeline.py         # CLI: python -m pc_gdp.pipeline demo|paper
- ├── baselines/          # Generative baselines for remote sensing
+ ├── __init__.py             # Public API re-exports
+ ├── geometry.py             # Roof faces, canopies, sun vector, ray-plane shadow projection
+ ├── conditions.py           # Six maps C1..C6, 9/16-channel encodings, pseudo-condition noise
+ ├── violations.py           # Differentiable piecewise-linear (hinge) penalties: R_az + R_iou + R_ridge
+ ├── model.py                # PC-ControlNet: latent diffusion + ControlNet + FiLM, CFG sampling
+ ├── pgpf.py                 # Three-stage physical filter + Bayesian reliability estimation
+ ├── im.py                   # Independent Measurer (U-Net/ResNet-34 trained on UE5 only)
+ ├── render.py               # Procedural target render (UE5/photo stand-in) + labels A
+ ├── dataset.py              # Scene-disjoint datasets and splits
+ ├── train.py                # VAE pretraining, AdamW + cosine warmup, checkpoints
+ ├── independent_measurer.py # IM implementation
+ ├── generate.py             # Sampling, ×2 upscaling, label transfer, shared write_sample()
+ ├── filtering.py            # Measurements from images, PGPF run, reliability report
+ ├── metrics.py              # IoU / azimuth, FID / KID, bootstrap CIs
+ ├── export.py               # COCO export for DE-ViT
+ ├── config.py               # demo / paper presets, DE-ViT hyperparameters
+ ├── pipeline.py             # CLI: python -m pc_gdp.pipeline demo|paper
+ ├── baselines/              # Generative baselines for remote sensing
  │   ├── __init__.py
- │   ├── base.py         # Shared protocol: denoiser, DDPM+CFG sampler, fine-tuning
- │   ├── diffusionsat.py # DiffusionSat: metadata-only conditioning
- │   ├── diffcr.py       # DiffCR: C4 fed as the cloud mask + optical render
- │   └── run_baselines.py# CLI: finetune -> generate -> PGPF -> COCO -> equalization
+ │   ├── base.py             # Shared protocol: denoiser, DDPM+CFG sampler, fine-tuning
+ │   ├── diffusionsat.py     # DiffusionSat: metadata-only conditioning
+ │   ├── diffcr.py           # DiffCR: C4 fed as the cloud mask + optical render
+ │   └── run_baselines.py    # CLI: finetune -> generate -> PGPF -> COCO -> equalization
  └── tests/
      ├── __init__.py
-     ├── test_all.py     # Regression tests: geometry, conditions, model, PGPF, IM
-     └── test_baselines.py # Baseline hints, no physical-condition leak, PGPF end-to-end
+     ├── test_all.py         # Regression tests: geometry, conditions, model, PGPF, IM
+     └── test_baselines.py   # Baseline hints, no physical-condition leak, PGPF end-to-end
  
- images/                 # Figures used in README (panels of paper Fig. 3)
- ├── fig3_panel_a.jpg    # (a) UE5 geometric render
- ├── fig3_panel_b.jpg    # (b) PC-GDP synthesis after PGPF
- └── fig3_panel_c.jpg    # (c) Real UAV image of the target domain
+ images/                     # Figures used in README (panels of paper Fig. 3)
+ ├── fig3_panel_a.jpg        # (a) UE5 geometric render
+ ├── fig3_panel_b.jpg        # (b) PC-GDP synthesis after PGPF
+ └── fig3_panel_c.jpg        # (c) Real UAV image of the target domain
  
- .gitignore              # Excludes runs/, weights/, caches and virtualenv
- README.md               # Documentation
- requirements.txt        # numpy, torch, pillow (optional extras commented)
+ .gitignore                  # Excludes runs/, weights/, caches and virtualenv
+ README.md                   # Documentation
+ requirements.txt            # numpy, torch, pillow (optional extras commented)
  ```
  
  ## Reported results (production system, A100)
